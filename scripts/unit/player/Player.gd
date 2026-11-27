@@ -16,6 +16,12 @@ var current_rune: Rune
 func _ready() -> void:
 	enable_camera()
 	super._ready()
+	model.use_net_sync = true
+	if multiplayer.is_server():
+		input_system.input_acked.connect(func(s: int) -> void: model.net_ack = s)
+	elif owner_id == multiplayer.get_unique_id():
+		model.predicted = true
+		input_system.local_input.connect(model.on_local_input)
 
 func enable_camera() -> void:
 	if owner_id != multiplayer.get_unique_id():
