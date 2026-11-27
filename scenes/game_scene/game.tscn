@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://uaugd35wcih8" path="res://scripts/damage_system/Damage.gd" id="3_700et"]
 [ext_resource type="PackedScene" uid="uid://cebeh080tio1p" path="res://scenes/minigame/MiniGame.tscn" id="6_7ulqd"]
 [ext_resource type="Script" uid="uid://lbrvarwcj32q" path="res://scripts/unit/EnemySpawnPoint.gd" id="6_wedpv"]
+[ext_resource type="Script" uid="uid://dotntaw2w3ydq" path="res://scripts/rune_smashing_minigame/RuneSequence.gd" id="7_fhy3a"]
 [ext_resource type="PackedScene" uid="uid://c2h57oqn7nm50" path="res://scenes/enemies/hole_mole/Hole.tscn" id="8_fhy3a"]
+[ext_resource type="PackedScene" uid="uid://2i8m4x00tp07" path="res://scenes/RunesMinigame/Rune.tscn" id="8_oxnsv"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_6yq8t"]
 
@@ -95,3 +97,20 @@ transform = Transform3D(0.9943199, 0, -0.10643366, 0, 1, 0, 0.10643366, 0, 0.994
 script = ExtResource("6_wedpv")
 enemy = 1
 metadata/_custom_type_script = "uid://lbrvarwcj32q"
+
+[node name="RuneController" type="Node" parent="." unique_id=1554222306 node_paths=PackedStringArray("targets")]
+script = ExtResource("7_fhy3a")
+targets = [NodePath("Rune"), NodePath("Rune2"), NodePath("Rune3"), NodePath("Rune4")]
+slots = Array[int]([0, 1, 0, 1])
+
+[node name="Rune" parent="RuneController" unique_id=813842058 instance=ExtResource("8_oxnsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8534727, 0.15, -7.264545)
+
+[node name="Rune2" parent="RuneController" unique_id=1387914225 instance=ExtResource("8_oxnsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.502846, 0.15, 2.9323745)
+
+[node name="Rune3" parent="RuneController" unique_id=765855742 instance=ExtResource("8_oxnsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6625137, 0.15, 5.5201006)
+
+[node name="Rune4" parent="RuneController" unique_id=1099259950 instance=ExtResource("8_oxnsv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4167056, 0.15, -4.2879415)
