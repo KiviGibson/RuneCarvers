@@ -77,7 +77,6 @@ func _load_dialogue(json_path: String) -> Dictionary:
 		result[id] = line
 	return result
 
-
 func _goto(id: String) -> void:
 	if id == "" or not _lines.has(id):
 		_end_dialogue()

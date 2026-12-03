@@ -84,10 +84,8 @@ func _show_choices(choices: Array) -> void:
 		button.pressed.connect(_on_choice_pressed.bind(i))
 		choices_container.add_child(button)
 
-
 func _on_choice_pressed(index: int) -> void:
 	DialogueManager.choose(index)
-
 
 func _clear_choices() -> void:
 	for child in choices_container.get_children():

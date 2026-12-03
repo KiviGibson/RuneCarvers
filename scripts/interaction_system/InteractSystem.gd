@@ -51,8 +51,8 @@ func on_carving_zone_exit(interaction_zone: CarvingInterationZone) -> void:
 func _process(_float):
 	if Input.is_action_pressed("interact"): # interact nearest npc
 		var nearest_npc = _get_nearest_npc()
-		nearest_npc.start_dialogue()
-		print("interact")
+		if nearest_npc != null && nearest_npc.has_method("start_dialogue"):
+			nearest_npc.start_dialogue()
 
 func _get_nearest_npc() -> Node:
 	var nearest: Node = null
