@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bbqyr2immokb5"]
+
+[ext_resource type="Texture2D" uid="uid://ddgs6y20giaql" path="res://icon.svg" id="1_05s56"]
+[ext_resource type="Script" uid="uid://bm5u177fehk5l" path="res://scripts/interaction_system/Npc/JackSmith/ToolTrade/ToolTrade.gd" id="1_lfiiq"]
+
+[node name="Node2D" type="Node2D" unique_id=49502101 node_paths=PackedStringArray("button", "label")]
+script = ExtResource("1_lfiiq")
+button = NodePath("Button")
+label = NodePath("Button/MarginContainer/VBoxContainer/CardName")
+
+[node name="Button" type="Button" parent="." unique_id=498933050]
+custom_minimum_size = Vector2(300, 375)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Button" unique_id=1961269441]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 1
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Button/MarginContainer" unique_id=283696876]
+layout_mode = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 1
+
+[node name="CardName" type="Label" parent="Button/MarginContainer/VBoxContainer" unique_id=1023156920]
+layout_mode = 2
+mouse_default_cursor_shape = 1
+text = "Card Name"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Button/MarginContainer/VBoxContainer" unique_id=1724653000]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+mouse_default_cursor_shape = 1
+texture = ExtResource("1_05s56")
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Button/MarginContainer/VBoxContainer" unique_id=701526151]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 1
+bbcode_enabled = true
+text = "[center][img]/mnt/debianDisko/projects/RuneCarvers/assets/kenney_cursor-pack/PNG/Basic/Default/arrow_n.png[/img][img]/mnt/debianDisko/projects/RuneCarvers/assets/kenney_cursor-pack/PNG/Basic/Default/arrow_n.png[/img][img]/mnt/debianDisko/projects/RuneCarvers/assets/kenney_cursor-pack/PNG/Basic/Default/arrow_n.png[/img][img]/mnt/debianDisko/projects/RuneCarvers/assets/kenney_cursor-pack/PNG/Basic/Default/arrow_n.png[/img]"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Button/MarginContainer/VBoxContainer" unique_id=378896942]
+custom_minimum_size = Vector2(0, 60.495)
+layout_mode = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 1
+bbcode_enabled = true
+text = "[center][font_size=10][color=gray] Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu eleifend mi, nec posuere felis. Vivamus facilisis urna a mauris auctor porta. Nam euismod augue et quam sodales efficitur. Pellentesque. 
+"

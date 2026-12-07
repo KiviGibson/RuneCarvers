@@ -1,0 +1,696 @@
+[gd_scene format=3 uid="uid://d3q3nqsh3cr0u"]
+
+[ext_resource type="Texture2D" uid="uid://dtaxe2ioycl8e" path="res://assets/Grafiki 2D/Book.png" id="1_l5jqj"]
+[ext_resource type="Script" uid="uid://c0muem78vgg1h" path="res://scripts/UI/hud_interface.gd" id="1_w4cdm"]
+[ext_resource type="Script" uid="uid://dfa3lc7gy2wsc" path="res://scripts/unit/player/CustomCamera.gd" id="2_o6txn"]
+[ext_resource type="Script" uid="uid://drhtd4b738l26" path="res://scripts/interaction_system/Npc/JackSmith/ToolTrade/Trader.gd" id="2_x625f"]
+[ext_resource type="PackedScene" uid="uid://du573uaja1p13" path="res://scenes/hp_bars/EnemyHpBar.tscn" id="3_v63ke"]
+[ext_resource type="PackedScene" uid="uid://g8d1aj0ym3lb" path="res://scenes/carving_ui/CarvingUI.tscn" id="4_bsn4v"]
+[ext_resource type="Script" uid="uid://dmvtlen1ia2qs" path="res://scripts/UI/CascadingEscapableUI.gd" id="5_xy03a"]
+[ext_resource type="PackedScene" uid="uid://bkrq06x4vb00f" path="res://scenes/player/inventory/gem_collection/GemOption.tscn" id="6_o6txn"]
+[ext_resource type="PackedScene" uid="uid://prw4kt1hlgg3" path="res://scenes/player/inventory/gem_collection/SearchMenu.tscn" id="7_x625f"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_xy03a"]
+properties/0/path = NodePath("Panel/MarginContainer/VBoxContainer/ProgressBar:value")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("Panel/MarginContainer/VBoxContainer/Label:text")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[sub_resource type="Curve2D" id="Curve2D_rnboc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -790, -270, 0, 0, 0, 0, 790, -270)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_4j17x"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -790, 270, 0, 0, 0, 0, 790, 270)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_x7jne"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, -200, 159, 271, 0, 0, 0, 0, -215, -3, 0, 200, 0, 0, -630, -271)
+}
+point_count = 3
+
+[sub_resource type="Animation" id="Animation_2gyun"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("First:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Second:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_6qntf"]
+resource_name = "reset"
+length = 0.001
+step = 0.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("First:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Second:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_xgy52"]
+resource_name = "swap"
+length = 0.3
+step = 0.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("First:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.1, 0, 1, -0.1, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Second:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0.1, 0, 0, -0.1, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"back_to_me"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iokwg"]
+_data = {
+&"RESET": SubResource("Animation_2gyun"),
+&"reset": SubResource("Animation_6qntf"),
+&"swap": SubResource("Animation_xgy52")
+}
+
+[node name="HUD" type="CanvasLayer" unique_id=724168089 node_paths=PackedStringArray("carving_uis", "hp_bars", "stamina_bars", "counter_labels", "pov_cameras", "trader_screens", "gem_views", "gem_slots", "search_menus")]
+process_priority = -1
+layer = 0
+script = ExtResource("1_w4cdm")
+carving_uis = [NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/HBoxContainer"), NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/HBoxContainer2"), NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/HBoxContainer3"), NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/HBoxContainer4"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/HBoxContainer"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/HBoxContainer2"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/HBoxContainer3"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/HBoxContainer4")]
+hp_bars = [NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/HpBar"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/HpBar")]
+stamina_bars = [NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/ProgressBar"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/ProgressBar")]
+counter_labels = [NodePath("BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer/Label"), NodePath("BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer/Label")]
+pov_cameras = [NodePath("SplitScreenViewports/FirstPOV/SubViewport/Camera3D"), NodePath("SplitScreenViewports/SecondPOV/SubViewport/Camera3D")]
+trader_screens = [NodePath("Traders/Trader1"), NodePath("Traders/Trader2")]
+gem_views = [NodePath("Gems/GemList1"), NodePath("Gems/GemList2")]
+gem_slots = [NodePath("Gems/GemList1/CenteringNode/GroupingNode/GemOption"), NodePath("Gems/GemList1/CenteringNode/GroupingNode/GemOption2"), NodePath("Gems/GemList1/CenteringNode/GroupingNode/GemOption3"), NodePath("Gems/GemList1/CenteringNode/GroupingNode/GemOption4"), NodePath("Gems/GemList2/CenteringNode/GroupingNode/GemOption"), NodePath("Gems/GemList2/CenteringNode/GroupingNode/GemOption2"), NodePath("Gems/GemList2/CenteringNode/GroupingNode/GemOption3"), NodePath("Gems/GemList2/CenteringNode/GroupingNode/GemOption4")]
+search_menus = [NodePath("Gems/GemList1/SearchMenu"), NodePath("Gems/GemList2/SearchMenu")]
+
+[node name="SplitScreenViewports" type="HBoxContainer" parent="." unique_id=322382582]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FirstPOV" type="SubViewportContainer" parent="SplitScreenViewports" unique_id=175970649]
+z_index = -1
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SplitScreenViewports/FirstPOV" unique_id=1680015091]
+handle_input_locally = false
+size = Vector2i(958, 1080)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SplitScreenViewports/FirstPOV/SubViewport" unique_id=973815240]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 6)
+size = 20.0
+script = ExtResource("2_o6txn")
+
+[node name="SecondPOV" type="SubViewportContainer" parent="SplitScreenViewports" unique_id=815989074]
+z_index = -1
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SplitScreenViewports/SecondPOV" unique_id=545880992]
+handle_input_locally = false
+size = Vector2i(958, 1080)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SplitScreenViewports/SecondPOV/SubViewport" unique_id=1176379483]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 6)
+size = 20.0
+script = ExtResource("2_o6txn")
+
+[node name="BookOfCarvings" type="MarginContainer" parent="." unique_id=2048988664]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Book" type="NinePatchRect" parent="BookOfCarvings" unique_id=658690165]
+custom_minimum_size = Vector2(800, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("1_l5jqj")
+region_rect = Rect2(0, 0, 1920, 692)
+
+[node name="CarvingGui" type="HBoxContainer" parent="BookOfCarvings" unique_id=1082931671]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CarvingUI1" type="Control" parent="BookOfCarvings/CarvingGui" unique_id=1830823671]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="BookOfCarvings/CarvingGui/CarvingUI1" unique_id=1112444543]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel" unique_id=1293530171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer" unique_id=1514484224]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=391103996]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "None"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HpBar" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=1495397635 instance=ExtResource("3_v63ke")]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+hide_on_max = false
+
+[node name="ProgressBar" type="ProgressBar" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=220427080]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="HBoxContainer" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=1919036124 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer2" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=2061087824 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer3" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=531117644 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer4" parent="BookOfCarvings/CarvingGui/CarvingUI1/Panel/MarginContainer/VBoxContainer" unique_id=1437471757 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BookOfCarvings/CarvingGui/CarvingUI1" unique_id=666461704]
+replication_config = SubResource("SceneReplicationConfig_xy03a")
+
+[node name="CarvingUI2" type="Control" parent="BookOfCarvings/CarvingGui" unique_id=761056779]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="BookOfCarvings/CarvingGui/CarvingUI2" unique_id=894092102]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel" unique_id=890268537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer" unique_id=1835364827]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=203676347]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+text = "None"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HpBar" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=289482781 instance=ExtResource("3_v63ke")]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+hide_on_max = false
+
+[node name="ProgressBar" type="ProgressBar" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=114244482]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+show_percentage = false
+
+[node name="HBoxContainer" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=1177788780 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer2" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=1741504187 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer3" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=1547542782 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="HBoxContainer4" parent="BookOfCarvings/CarvingGui/CarvingUI2/Panel/MarginContainer/VBoxContainer" unique_id=771346194 instance=ExtResource("4_bsn4v")]
+layout_mode = 2
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="BookOfCarvings/CarvingGui/CarvingUI2" unique_id=374675436]
+replication_config = SubResource("SceneReplicationConfig_xy03a")
+
+[node name="Traders" type="Control" parent="." unique_id=166811815]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Trader1" type="Panel" parent="Traders" unique_id=751662065 node_paths=PackedStringArray("shop_slots", "player_slots", "first_point", "second_point", "path", "animator")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_x625f")
+shop_slots = [NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D2"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D3"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D4"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D5")]
+player_slots = [NodePath("CenteringNode/PlayerSlots/PathFollow2D"), NodePath("CenteringNode/PlayerSlots/PathFollow2D2"), NodePath("CenteringNode/PlayerSlots/PathFollow2D3"), NodePath("CenteringNode/PlayerSlots/PathFollow2D4"), NodePath("CenteringNode/PlayerSlots/PathFollow2D5"), NodePath("CenteringNode/PlayerSlots/PathFollow2D6")]
+card_scene = "uid://bbqyr2immokb5"
+first_point = NodePath("CenteringNode/TradeLane/First")
+second_point = NodePath("CenteringNode/TradeLane/Second")
+path = NodePath("CenteringNode/TradeLane")
+animator = NodePath("CenteringNode/TradeLane/AnimationPlayer")
+
+[node name="CenteringNode" type="Control" parent="Traders/Trader1" unique_id=1999197454]
+anchors_preset = 0
+offset_left = 960.0
+offset_top = 524.0
+offset_right = 960.0
+offset_bottom = 524.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ShopKeeperSlots" type="Path2D" parent="Traders/Trader1/CenteringNode" unique_id=328114197]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_rnboc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/ShopKeeperSlots" unique_id=1368201151]
+position = Vector2(-632.0021, -270)
+progress = 157.99998
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/ShopKeeperSlots" unique_id=425438659]
+position = Vector2(-316.0001, -270)
+progress = 473.99997
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/ShopKeeperSlots" unique_id=1570276008]
+position = Vector2(-6.103616e-05, -270)
+progress = 789.99994
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/ShopKeeperSlots" unique_id=1159800498]
+position = Vector2(316.00018, -270)
+progress = 1105.9999
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/ShopKeeperSlots" unique_id=1634311496]
+position = Vector2(632.0022, -270)
+progress = 1421.9999
+
+[node name="PlayerSlots" type="Path2D" parent="Traders/Trader1/CenteringNode" unique_id=1106377602]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_4j17x")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=2109398385]
+position = Vector2(-790, 270)
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=1797821324]
+position = Vector2(-474.00015, 270)
+progress = 315.99997
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=388241799]
+position = Vector2(-158.00052, 270)
+progress = 631.99994
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=680140100]
+position = Vector2(158.00055, 270)
+progress = 947.99994
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=1885035579]
+position = Vector2(474.00027, 270)
+progress = 1263.9999
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/PlayerSlots" unique_id=1619861354]
+position = Vector2(790, 270)
+progress = 1579.9999
+
+[node name="TradeLane" type="Path2D" parent="Traders/Trader1/CenteringNode" unique_id=401961002]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_x7jne")
+
+[node name="First" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/TradeLane" unique_id=727688818]
+position = Vector2(159, 271)
+rotation = -1.5707964
+rotates = false
+loop = false
+
+[node name="Second" type="PathFollow2D" parent="Traders/Trader1/CenteringNode/TradeLane" unique_id=67960582]
+position = Vector2(-630.00006, -270.99997)
+rotation = -1.5707964
+progress = 1024.2207
+rotates = false
+loop = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Traders/Trader1/CenteringNode/TradeLane" unique_id=427854989]
+libraries/ = SubResource("AnimationLibrary_iokwg")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Traders/Trader1" unique_id=1416610411]
+_spawnable_scenes = PackedStringArray("uid://bbqyr2immokb5")
+spawn_path = NodePath("..")
+
+[node name="Trader2" type="Panel" parent="Traders" unique_id=1188043093 node_paths=PackedStringArray("shop_slots", "player_slots", "first_point", "second_point", "path", "animator")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_x625f")
+shop_slots = [NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D2"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D3"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D4"), NodePath("CenteringNode/ShopKeeperSlots/PathFollow2D5")]
+player_slots = [NodePath("CenteringNode/PlayerSlots/PathFollow2D"), NodePath("CenteringNode/PlayerSlots/PathFollow2D2"), NodePath("CenteringNode/PlayerSlots/PathFollow2D3"), NodePath("CenteringNode/PlayerSlots/PathFollow2D4"), NodePath("CenteringNode/PlayerSlots/PathFollow2D5"), NodePath("CenteringNode/PlayerSlots/PathFollow2D6")]
+card_scene = "uid://bbqyr2immokb5"
+first_point = NodePath("CenteringNode/TradeLane/First")
+second_point = NodePath("CenteringNode/TradeLane/Second")
+path = NodePath("CenteringNode/TradeLane")
+animator = NodePath("CenteringNode/TradeLane/AnimationPlayer")
+
+[node name="CenteringNode" type="Control" parent="Traders/Trader2" unique_id=2271160]
+anchors_preset = 0
+offset_left = 960.0
+offset_top = 524.0
+offset_right = 960.0
+offset_bottom = 524.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ShopKeeperSlots" type="Path2D" parent="Traders/Trader2/CenteringNode" unique_id=1007205194]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_rnboc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/ShopKeeperSlots" unique_id=1242519445]
+position = Vector2(-632.0021, -270)
+progress = 157.99998
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/ShopKeeperSlots" unique_id=654449280]
+position = Vector2(-316.0001, -270)
+progress = 473.99997
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/ShopKeeperSlots" unique_id=1922190614]
+position = Vector2(-6.103616e-05, -270)
+progress = 789.99994
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/ShopKeeperSlots" unique_id=784940177]
+position = Vector2(316.00018, -270)
+progress = 1105.9999
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/ShopKeeperSlots" unique_id=47752288]
+position = Vector2(632.0022, -270)
+progress = 1421.9999
+
+[node name="PlayerSlots" type="Path2D" parent="Traders/Trader2/CenteringNode" unique_id=617428014]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_4j17x")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=1888737153]
+position = Vector2(-790, 270)
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=186618824]
+position = Vector2(-474.00015, 270)
+progress = 315.99997
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=260705872]
+position = Vector2(-158.00052, 270)
+progress = 631.99994
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=1502531940]
+position = Vector2(158.00055, 270)
+progress = 947.99994
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=822676118]
+position = Vector2(474.00027, 270)
+progress = 1263.9999
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/PlayerSlots" unique_id=1445911057]
+position = Vector2(790, 270)
+progress = 1579.9999
+
+[node name="TradeLane" type="Path2D" parent="Traders/Trader2/CenteringNode" unique_id=1548190903]
+position = Vector2(-10, -10)
+curve = SubResource("Curve2D_x7jne")
+
+[node name="First" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/TradeLane" unique_id=543832463]
+position = Vector2(159, 271)
+rotation = -1.5707964
+rotates = false
+loop = false
+
+[node name="Second" type="PathFollow2D" parent="Traders/Trader2/CenteringNode/TradeLane" unique_id=2121185056]
+position = Vector2(-630.00006, -270.99997)
+rotation = -1.5707964
+progress = 1024.2207
+rotates = false
+loop = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Traders/Trader2/CenteringNode/TradeLane" unique_id=1050849412]
+libraries/ = SubResource("AnimationLibrary_iokwg")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Traders/Trader2" unique_id=611482703]
+_spawnable_scenes = PackedStringArray("uid://bbqyr2immokb5")
+spawn_path = NodePath("..")
+
+[node name="Gems" type="Control" parent="." unique_id=1695626322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GemList1" type="Panel" parent="Gems" unique_id=886003851 node_paths=PackedStringArray("queue")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_xy03a")
+queue = [NodePath("SearchMenu")]
+
+[node name="CenteringNode" type="VBoxContainer" parent="Gems/GemList1" unique_id=1170683283]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GroupingNode" type="HBoxContainer" parent="Gems/GemList1/CenteringNode" unique_id=873613743]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="GemOption" parent="Gems/GemList1/CenteringNode/GroupingNode" unique_id=1504063666 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = -1
+sloted = true
+
+[node name="GemOption2" parent="Gems/GemList1/CenteringNode/GroupingNode" unique_id=2099238979 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+sloted = true
+
+[node name="GemOption3" parent="Gems/GemList1/CenteringNode/GroupingNode" unique_id=823584685 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = 1
+sloted = true
+
+[node name="GemOption4" parent="Gems/GemList1/CenteringNode/GroupingNode" unique_id=1085855282 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = 2
+sloted = true
+
+[node name="SearchMenu" parent="Gems/GemList1" unique_id=1204333785 instance=ExtResource("7_x625f")]
+visible = false
+layout_mode = 1
+
+[node name="GemList2" type="Panel" parent="Gems" unique_id=1041422324 node_paths=PackedStringArray("queue")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_xy03a")
+queue = [NodePath("SearchMenu")]
+
+[node name="CenteringNode" type="VBoxContainer" parent="Gems/GemList2" unique_id=655417844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GroupingNode" type="HBoxContainer" parent="Gems/GemList2/CenteringNode" unique_id=1369182208]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="GemOption" parent="Gems/GemList2/CenteringNode/GroupingNode" unique_id=898178908 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = -1
+sloted = true
+
+[node name="GemOption2" parent="Gems/GemList2/CenteringNode/GroupingNode" unique_id=1568106171 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+sloted = true
+
+[node name="GemOption3" parent="Gems/GemList2/CenteringNode/GroupingNode" unique_id=1534185270 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = 1
+sloted = true
+
+[node name="GemOption4" parent="Gems/GemList2/CenteringNode/GroupingNode" unique_id=1053060141 node_paths=PackedStringArray("tags") instance=ExtResource("6_o6txn")]
+layout_mode = 2
+tags = {
+0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
+1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
+2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
+}
+slot_num = 2
+sloted = true
+
+[node name="SearchMenu" parent="Gems/GemList2" unique_id=1759526121 instance=ExtResource("7_x625f")]
+visible = false
+layout_mode = 1

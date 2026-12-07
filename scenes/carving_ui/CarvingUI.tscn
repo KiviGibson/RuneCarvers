@@ -72,6 +72,7 @@ _data = {
 }
 
 [node name="HBoxContainer" type="HBoxContainer" unique_id=1919036124 node_paths=PackedStringArray("status_icon", "carving_node", "name_code", "animator", "spawner")]
+anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 17.0
 grow_horizontal = 2
@@ -110,6 +111,7 @@ expand_mode = 1
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1230945496]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
