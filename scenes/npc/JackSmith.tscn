@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de7abuunrnk1j"]
 
-[ext_resource type="Script" uid="uid://bgsf42wkwerxy" path="res://scripts/interaction_system/Npc/JackSmith/JackSmith.gd" id="1_j8ni7"]
+[ext_resource type="Script" uid="uid://bgsf42wkwerxy" path="res://scripts/interaction_system/Npc/JackSmith/inventory_interaction.gd" id="1_j8ni7"]
 [ext_resource type="Script" uid="uid://cll40f5jgk6d" path="res://scripts/interaction_system/Interactable.gd" id="2_2w1c4"]
 [ext_resource type="Shader" uid="uid://dytj1qodinn24" path="res://shaders/general_look_shader/areashader.gdshader" id="3_h1mg1"]
 

@@ -6,26 +6,20 @@
 [ext_resource type="Script" uid="uid://qpy2uevlwsjk" path="res://scripts/carving_system/CarvingSystem.gd" id="2_tpg5x"]
 [ext_resource type="Script" uid="uid://bsdhjg5t04i3q" path="res://scripts/interaction_system/Npc/JackSmith/Inventory.gd" id="3_8nn5r"]
 [ext_resource type="Resource" uid="uid://dcg0ofar8rvj2" path="res://resource/Gems/WarriorStone.tres" id="4_kvwax"]
-[ext_resource type="PackedScene" uid="uid://g8d1aj0ym3lb" path="res://scenes/carving_ui/CarvingUI.tscn" id="4_npwbq"]
 [ext_resource type="Script" uid="uid://bnn8qhdyh10wi" path="res://scripts/unit/player/Gem.gd" id="5_x3qp0"]
 [ext_resource type="Resource" uid="uid://dwmy8snflaw55" path="res://resource/Gems/CraftedSecurity.tres" id="6_76i7i"]
 [ext_resource type="Resource" uid="uid://cne2c6e13jbv0" path="res://resource/Gems/WandererStone.tres" id="7_mndc6"]
 [ext_resource type="Resource" uid="uid://bcc6otugv7wku" path="res://resource/Gems/AlterPower.tres" id="8_1hh02"]
 [ext_resource type="Script" uid="uid://deqosc7jtvi1x" path="res://scripts/damage_system/HurtBox.gd" id="8_v42im"]
-[ext_resource type="PackedScene" uid="uid://du573uaja1p13" path="res://scenes/hp_bars/EnemyHpBar.tscn" id="9_rn7t0"]
 [ext_resource type="Script" uid="uid://bsmwhck7xocl0" path="res://scripts/multiplayer_system/spawners/effect_spawner.gd" id="10_7oing"]
 [ext_resource type="Script" uid="uid://bt23ncs2pjifc" path="res://scripts/carving_system/rune/Tool.gd" id="11_1hh02"]
 [ext_resource type="Script" uid="uid://5la47o2e7t8g" path="res://scripts/interaction_system/InteractSystem.gd" id="12_ov1oi"]
 [ext_resource type="Script" uid="uid://bcd84k42fkm1d" path="res://scripts/multiplayer_system/spawners/ProjectileSpawner.gd" id="13_20koh"]
 [ext_resource type="Resource" uid="uid://4sfqulu5smu5" path="res://resource/Tools/MagneticSwap.tres" id="14_geaob"]
-[ext_resource type="Script" uid="uid://dfa3lc7gy2wsc" path="res://scripts/unit/player/CustomCamera.gd" id="15_ejd4k"]
 [ext_resource type="Resource" uid="uid://cno82rehu7rc3" path="res://resource/Tools/KnuckleSandwitch.tres" id="15_qsmrd"]
-[ext_resource type="PackedScene" uid="uid://prw4kt1hlgg3" path="res://scenes/player/inventory/gem_collection/SearchMenu.tscn" id="21_5ttev"]
 [ext_resource type="Script" uid="uid://chl7884i16pjw" path="res://scripts/unit/PlayerMovement.gd" id="21_mndc6"]
-[ext_resource type="Script" uid="uid://dmvtlen1ia2qs" path="res://scripts/UI/CascadingEscapableUI.gd" id="22_76i7i"]
 [ext_resource type="Script" uid="uid://b8ifqwvwj4b1n" path="res://scripts/unit/player/PlayerTargeting.gd" id="22_mndc6"]
 [ext_resource type="Script" uid="uid://c2i230dqglhpo" path="res://scripts/effect_system/effect_components/FroceMovement.gd" id="23_1hh02"]
-[ext_resource type="PackedScene" uid="uid://bkrq06x4vb00f" path="res://scenes/player/inventory/gem_collection/GemOption.tscn" id="23_x3qp0"]
 [ext_resource type="Script" uid="uid://cunlm7qu3hrat" path="res://scripts/multiplayer_system/spawners/RuneSpawnere.gd" id="25_kvwax"]
 [ext_resource type="Script" uid="uid://dfwsinj7nsi2u" path="res://scripts/interaction_system/CarvingInteractionZone.gd" id="26_geaob"]
 [ext_resource type="PackedScene" uid="uid://ngon13g4yfjp" path="res://scenes/interactable/CodeHandler.tscn" id="27_qsmrd"]
@@ -34,14 +28,6 @@
 script = ExtResource("2_npwbq")
 max_health = 30
 metadata/_custom_type_script = "uid://bffwh1ds00jub"
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_kvwax"]
-properties/0/path = NodePath("Panel/MarginContainer/VBoxContainer/ProgressBar:value")
-properties/0/spawn = true
-properties/0/replication_mode = 2
-properties/1/path = NodePath("Panel/MarginContainer/VBoxContainer/Label:text")
-properties/1/spawn = true
-properties/1/replication_mode = 2
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_khinc"]
 
@@ -76,19 +62,13 @@ properties/4/path = NodePath("Puppet:rotation")
 properties/4/spawn = true
 properties/4/replication_mode = 1
 
-[node name="Player" type="Node3D" unique_id=1666680966 node_paths=PackedStringArray("input_system", "carving_system", "carving_ui", "camera", "interact_system", "hp_bar", "view", "inventory", "rune_spawner", "counter_indicator", "stamina_bar", "combat_timer", "recovery_zone", "code_handler", "model", "hurt_box", "effect_spawner", "projectile_spawner")]
+[node name="Player" type="Node3D" unique_id=1666680966 node_paths=PackedStringArray("input_system", "carving_system", "interact_system", "inventory", "rune_spawner", "combat_timer", "recovery_zone", "code_handler", "model", "hurt_box", "effect_spawner", "projectile_spawner")]
 script = ExtResource("1_tpg5x")
 input_system = NodePath("InputSystem")
 carving_system = NodePath("CarvingSystem")
-carving_ui = NodePath("UI")
-camera = NodePath("SubViewport/Camera3D")
 interact_system = NodePath("Puppet/InteractSystem")
-hp_bar = NodePath("UI/Panel/MarginContainer/VBoxContainer/HpBar")
-view = NodePath("SubViewport")
 inventory = NodePath("Inventory")
 rune_spawner = NodePath("Rune")
-counter_indicator = NodePath("UI/Panel/MarginContainer/VBoxContainer/Label")
-stamina_bar = NodePath("UI/Panel/MarginContainer/VBoxContainer/ProgressBar")
 combat_timer = NodePath("CombatTimer")
 recovery_zone = NodePath("Puppet/CarvingInterationZone")
 code_handler = NodePath("Puppet/CarvingInterationZone/CodeHandler")
@@ -98,13 +78,10 @@ hurt_box = NodePath("Puppet/HurtBox")
 effect_spawner = NodePath("Effect")
 projectile_spawner = NodePath("Projectile")
 
-[node name="Inventory" type="Node" parent="." unique_id=952128580 node_paths=PackedStringArray("inventory_ui", "gem_slots", "search_menu")]
+[node name="Inventory" type="Node" parent="." unique_id=952128580]
 script = ExtResource("3_8nn5r")
-inventory_ui = NodePath("../InventoryUI")
 main_gem = ExtResource("4_kvwax")
 avilable_gems = Array[ExtResource("5_x3qp0")]([ExtResource("4_kvwax"), ExtResource("7_mndc6"), ExtResource("8_1hh02"), ExtResource("6_76i7i")])
-gem_slots = [NodePath("../InventoryUI/Planel/Gems/HBoxContainer2/GemOption"), NodePath("../InventoryUI/Planel/Gems/HBoxContainer2/GemOption2"), NodePath("../InventoryUI/Planel/Gems/HBoxContainer2/GemOption3"), NodePath("../InventoryUI/Planel/Gems/HBoxContainer2/GemOption4")]
-search_menu = NodePath("../InventoryUI/SearchMenu")
 equiped_tools = Array[ExtResource("11_1hh02")]([ExtResource("15_qsmrd"), ExtResource("14_geaob"), null, null])
 backpack_tools = Array[ExtResource("11_1hh02")]([null, null])
 metadata/_custom_type_script = "uid://bsdhjg5t04i3q"
@@ -113,153 +90,9 @@ metadata/_custom_type_script = "uid://bsdhjg5t04i3q"
 script = ExtResource("1_524rm")
 metadata/_custom_type_script = "uid://bbqbp1p043by2"
 
-[node name="CarvingSystem" type="Node" parent="." unique_id=143855151 node_paths=PackedStringArray("ui")]
+[node name="CarvingSystem" type="Node" parent="." unique_id=143855151]
 script = ExtResource("2_tpg5x")
-ui = [NodePath("../UI/Panel/MarginContainer/VBoxContainer/HBoxContainer"), NodePath("../UI/Panel/MarginContainer/VBoxContainer/HBoxContainer2"), NodePath("../UI/Panel/MarginContainer/VBoxContainer/HBoxContainer3"), NodePath("../UI/Panel/MarginContainer/VBoxContainer/HBoxContainer4")]
 metadata/_custom_type_script = "uid://qpy2uevlwsjk"
-
-[node name="InventoryUI" type="Panel" parent="." unique_id=1963536372 node_paths=PackedStringArray("queue")]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("22_76i7i")
-queue = [NodePath("SearchMenu")]
-
-[node name="Planel" type="MarginContainer" parent="InventoryUI" unique_id=172578870]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="Gems" type="VBoxContainer" parent="InventoryUI/Planel" unique_id=541330595]
-layout_mode = 2
-alignment = 1
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="InventoryUI/Planel/Gems" unique_id=584342239]
-layout_mode = 2
-alignment = 1
-
-[node name="GemOption" parent="InventoryUI/Planel/Gems/HBoxContainer2" unique_id=1504063666 node_paths=PackedStringArray("tags") instance=ExtResource("23_x3qp0")]
-layout_mode = 2
-tags = {
-0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
-1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
-2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
-}
-slot_num = -1
-sloted = true
-
-[node name="GemOption2" parent="InventoryUI/Planel/Gems/HBoxContainer2" unique_id=153361322 node_paths=PackedStringArray("tags") instance=ExtResource("23_x3qp0")]
-layout_mode = 2
-tags = {
-0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
-1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
-2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
-}
-sloted = true
-
-[node name="GemOption3" parent="InventoryUI/Planel/Gems/HBoxContainer2" unique_id=901000007 node_paths=PackedStringArray("tags") instance=ExtResource("23_x3qp0")]
-layout_mode = 2
-tags = {
-0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
-1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
-2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
-}
-slot_num = 1
-sloted = true
-
-[node name="GemOption4" parent="InventoryUI/Planel/Gems/HBoxContainer2" unique_id=1125143313 node_paths=PackedStringArray("tags") instance=ExtResource("23_x3qp0")]
-layout_mode = 2
-tags = {
-0: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Green2"),
-1: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Blue2"),
-2: NodePath("Button/Panel/MarginContainer/VBoxContainer/Tags/Red")
-}
-slot_num = 2
-sloted = true
-
-[node name="Tools" type="VBoxContainer" parent="InventoryUI/Planel" unique_id=1399458099]
-layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="SearchMenu" parent="InventoryUI" unique_id=1204333785 instance=ExtResource("21_5ttev")]
-visible = false
-layout_mode = 1
-
-[node name="UI" type="Control" parent="." unique_id=1427293323]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_stretch_ratio = 0.0
-
-[node name="Panel" type="Panel" parent="UI" unique_id=560934769]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Panel" unique_id=1178485980]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/MarginContainer" unique_id=1451016778]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=273486427]
-modulate = Color(0, 0, 0, 1)
-layout_mode = 2
-text = "None"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HpBar" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1495397635 instance=ExtResource("9_rn7t0")]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-hide_on_max = false
-
-[node name="ProgressBar" type="ProgressBar" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1547249452]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-max_value = 1.0
-show_percentage = false
-
-[node name="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=1919036124 instance=ExtResource("4_npwbq")]
-layout_mode = 2
-
-[node name="HBoxContainer2" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=131270294 instance=ExtResource("4_npwbq")]
-layout_mode = 2
-
-[node name="HBoxContainer3" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=2052647315 instance=ExtResource("4_npwbq")]
-layout_mode = 2
-
-[node name="HBoxContainer4" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=892158073 instance=ExtResource("4_npwbq")]
-layout_mode = 2
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="UI" unique_id=362320468]
-replication_config = SubResource("SceneReplicationConfig_kvwax")
 
 [node name="Puppet" type="CharacterBody3D" parent="." unique_id=1223298524 node_paths=PackedStringArray("visible_model")]
 collision_layer = 2
@@ -343,21 +176,13 @@ code_length = 5
 use_expected_signs = true
 expected_signs = Array[int]([1, 2, 0, 3, 1])
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=965688071]
-size = Vector2i(960, 1080)
-
-[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=982673878 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 6)
-size = 20.0
-script = ExtResource("15_ejd4k")
-target = NodePath("../../Puppet")
-
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2085177374]
 replication_config = SubResource("SceneReplicationConfig_mdl7e")
 
-[node name="Effect" type="MultiplayerSpawner" parent="." unique_id=1022747681]
+[node name="Effect" type="MultiplayerSpawner" parent="." unique_id=1022747681 node_paths=PackedStringArray("host")]
 spawn_path = NodePath("../Puppet")
 script = ExtResource("10_7oing")
+host = NodePath("..")
 
 [node name="Projectile" type="MultiplayerSpawner" parent="." unique_id=1664283319]
 spawn_path = NodePath("../Puppet")
@@ -373,8 +198,6 @@ metadata/_custom_type_script = "uid://cunlm7qu3hrat"
 wait_time = 5.0
 one_shot = true
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1077310002]
-
 [connection signal="activation" from="InputSystem" to="." method="use_rune"]
 [connection signal="carved_symbol" from="InputSystem" to="CarvingSystem" method="carve_symbol"]
 [connection signal="carving_change" from="InputSystem" to="CarvingSystem" method="carving_state_change"]
@@ -385,11 +208,6 @@ one_shot = true
 [connection signal="switch_targeting" from="InputSystem" to="Puppet/PlayerTargeting" method="switch_targeting"]
 [connection signal="target_vector_change" from="InputSystem" to="Puppet/PlayerTargeting" method="set_rotation_vector"]
 [connection signal="successful_carving" from="CarvingSystem" to="." method="get_rune"]
-[connection signal="on_button_press" from="InventoryUI/Planel/Gems/HBoxContainer2/GemOption" to="Inventory" method="on_gem_pressed"]
-[connection signal="on_button_press" from="InventoryUI/Planel/Gems/HBoxContainer2/GemOption2" to="Inventory" method="on_gem_pressed"]
-[connection signal="on_button_press" from="InventoryUI/Planel/Gems/HBoxContainer2/GemOption3" to="Inventory" method="on_gem_pressed"]
-[connection signal="on_button_press" from="InventoryUI/Planel/Gems/HBoxContainer2/GemOption4" to="Inventory" method="on_gem_pressed"]
-[connection signal="gem_selected" from="InventoryUI/SearchMenu" to="Inventory" method="set_gem"]
 [connection signal="finish_force_movement" from="Puppet" to="." method="enable_collision"]
 [connection signal="affected" from="Puppet/HurtBox" to="." method="add_effect"]
 [connection signal="got_hit" from="Puppet/HurtBox" to="." method="_on_getting_hit"]

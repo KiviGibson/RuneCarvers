@@ -10,8 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://c2h57oqn7nm50" path="res://scenes/enemies/hole_mole/Hole.tscn" id="8_fhy3a"]
 [ext_resource type="Script" uid="uid://4t8tjrbndx2f" path="res://scripts/interaction_system/Interactable/SpawnEnemies.gd" id="8_oxnsv"]
 [ext_resource type="PackedScene" uid="uid://de7abuunrnk1j" path="res://scenes/npc/JackSmith.tscn" id="10_lnrhe"]
+[ext_resource type="Script" uid="uid://bt23ncs2pjifc" path="res://scripts/carving_system/rune/Tool.gd" id="11_4ybgr"]
 [ext_resource type="PackedScene" uid="uid://beq5rupfbv2ob" path="res://scenes/game_scene/demo/demo.tscn" id="11_tr8b4"]
 [ext_resource type="Texture2D" uid="uid://boyg2q5ri5ceb" path="res://assets/skybox-space.png" id="12_1qftq"]
+[ext_resource type="Resource" uid="uid://brni56r2a4w0" path="res://resource/Tools/ThunderDash.tres" id="12_lo7qv"]
+[ext_resource type="Resource" uid="uid://bclib1nrdnakt" path="res://resource/Tools/LightningBarage.tres" id="13_xpges"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnrhe"]
 albedo_color = Color(4.512258e-07, 0.29928088, 0, 1)
@@ -177,17 +180,24 @@ light_color = Color(0.94509804, 1, 1, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -8.725319)
 
 [node name="EnemySpawnPoint" type="Node3D" parent="." unique_id=739512149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9795556, 0, 5.79459)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5558381, 0, 4.846649)
 script = ExtResource("6_wedpv")
 metadata/_custom_type_script = "uid://lbrvarwcj32q"
 
 [node name="JackSmith" parent="." unique_id=1547147658 instance=ExtResource("10_lnrhe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.876064, 0, 7.1126995)
+starting_tools = Array[ExtResource("11_4ybgr")]([ExtResource("12_lo7qv"), ExtResource("13_xpges")])
+trade_type = 0
 
 [node name="Demo" parent="." unique_id=140328067 instance=ExtResource("11_tr8b4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.995529, 0.0376606, -104.0004)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=13822374]
 environment = SubResource("Environment_6yq8t")
+
+[node name="EnemySpawnPoint2" type="Node3D" parent="." unique_id=1677898470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.587453, 0, 6.954808)
+script = ExtResource("6_wedpv")
+metadata/_custom_type_script = "uid://lbrvarwcj32q"
 
 [connection signal="interaction_signal" from="StaticMap/EnemyArenaFight/Spawner/Interactable" to="StaticMap/EnemyArenaFight/Spawner/SpawnEnemies" method="spawn"]

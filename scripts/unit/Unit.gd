@@ -37,16 +37,19 @@ func set_damage_owner(hitbox: HitBox):
 		effects[key].trigger_onhit(hitbox)
 
 func add_passive(passive: String) -> void:
-	var tmp := effect_spawner.spawn({"type": "passive", "effect": passive, "owner": self})
+	var tmp := effect_spawner.spawn({"type": "passive", "effect": passive, "owner": self.get_instance_id()})
 	effects[tmp.name] = tmp
+	print("Added Passive: " + passive)
 
 func add_effect(effect: StringName, owner_unit: Unit) -> void:
 	if is_affected(effect):
 		reset_cd(effect)
 	else:
-		var tmp: Effect = effect_spawner.spawn({"type": "status","effect": effect, "owner": owner_unit})
+		var tmp: Effect = effect_spawner.spawn({"type": "status","effect": effect, "owner": owner_unit.get_instance_id()})
 		effects[effect] = tmp
 		tmp.effect_expired.connect(remove_effect)
+		print("Added Effect: " + effect)
+
 
 func remove_effect(effect: StringName) -> void:
 	if not multiplayer.is_server(): return

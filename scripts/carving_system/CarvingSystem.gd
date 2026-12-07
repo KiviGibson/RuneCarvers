@@ -1,11 +1,11 @@
 extends Node
 class_name CarvingSystem
 
-signal successful_carving(rune: PackedScene) ## Po ukończeniu rycia wysyła sygnał dający scene z runą
+signal successful_carving(rune: String) ## Po ukończeniu rycia wysyła sygnał dający scene z runą
 
 var carvings: Array[Carvings] = []
 @export var max_carvings: int = 4
-@export var ui: Array[CarvingUI]
+var ui: Array[CarvingUI]
 var enabled: bool = false
 
 func start_carving() -> void: ## Rozpocznij rycie
@@ -18,7 +18,7 @@ func carve_symbol(symbol: int) -> void: ## Dodaj symbol do run i uaktualnij UI
 	var i := -1
 	for carve in carvings:
 		i += 1
-		if carve == null: 
+		if carve == null:
 			continue
 		if carve.misspelled: continue
 		var correct := carve.next_symbol(symbol)
@@ -32,7 +32,7 @@ func _process(delta: float) -> void: ## Update cd rycin
 	for c in carvings:
 		if not c: continue
 		if c.on_cd:
-			var off_cd := c.tick_cooldown(delta)
+			var off_cd:bool = c.tick_cooldown(delta)
 			if off_cd:
 				ui[i].able_to_use()
 			else:

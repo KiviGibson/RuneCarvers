@@ -9,6 +9,7 @@ radius = 0.75
 
 [node name="WondererStone" type="Node3D" unique_id=992461022 node_paths=PackedStringArray("on_hit")]
 script = ExtResource("1_v7h78")
+duration = 10000.0
 temporary = false
 on_hit = [NodePath("BonusDamage")]
 metadata/_custom_type_script = "uid://r0tp4n5w2xkh"

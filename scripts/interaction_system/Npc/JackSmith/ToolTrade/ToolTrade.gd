@@ -17,8 +17,6 @@ func choose_option() -> void:
 		"tool": tool,
 	})
 
-func set_tool(tool: Tool) -> void: pass
-	
 func _ready() -> void:
 	button.pressed.connect(choose_option)
 	label.text = str(randi())

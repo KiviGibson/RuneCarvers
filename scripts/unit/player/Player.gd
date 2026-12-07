@@ -1,23 +1,34 @@
 extends Unit
 class_name Player
 
-const recovery_code: Array[int] = [1,2,0,3,1]
+const recovery_code: Array[CarvingGlobal.Directions] = [
+	1 as CarvingGlobal.Directions,
+	2 as CarvingGlobal.Directions,
+	0 as CarvingGlobal.Directions,
+	3 as CarvingGlobal.Directions,
+	1 as CarvingGlobal.Directions
+]
 
+@export_group("Components")
 @export var input_system: InputSystem
 @export var carving_system: CarvingSystem
-@export var carving_ui: Control ## Reparents to game overlay node
-@export var camera: Camera3D
+
 @export var interact_system: InteractSystem
-@export var hp_bar: HpBar
-@export var view: SubViewport
 @export var inventory: Inventory
 @export var rune_spawner: RuneSpawner
-@export var counter_indicator: Label
-@export var stamina_bar: ProgressBar
 @export var combat_timer: Timer
-
 @export var recovery_zone: CarvingInterationZone
 @export var code_handler: CodeHandler
+
+var camera: CustomCamera:
+	set(value):
+		value.target = self
+		camera = value
+
+var hp_bar: HpBar
+var counter_indicator: Label
+var stamina_bar: ProgressBar
+
 var recovery_state: bool = false
 var current_recovery_code: int = 0
 
@@ -56,9 +67,10 @@ func remove_rune() -> void: ## Usuń starą runę
 	current_rune.empty.disconnect(remove_rune)
 	current_rune = null
 
-func get_rune(rune: PackedScene) -> void: ## Ustaw nową runę
+func get_rune(rune: String) -> void: ## Ustaw nową runę
 	if current_rune: remove_rune()
-	var tmp: Rune = rune_spawner.spawn({"rune": rune.get_instance_id()})
+	print(rune)
+	var tmp: Rune = rune_spawner.spawn({"rune": rune})
 	current_rune = tmp
 
 func use_rune(value: bool) -> void: ## Użyj runy

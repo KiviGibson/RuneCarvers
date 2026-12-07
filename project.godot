@@ -24,6 +24,7 @@ Players="*uid://2untbf8kxu6h"
 Enemies="*uid://dj4hst5il4rat"
 EscapeManager="*uid://bd21pr6r2ojj7"
 Options="*uid://dc413wwiaivw2"
+Hud="*uid://d3q3nqsh3cr0u"
 
 [display]
 

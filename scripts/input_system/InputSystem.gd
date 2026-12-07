@@ -20,8 +20,10 @@ var dead_zone: float = 0.05
 
 # Targeting
 var target_vector: Vector2
-var x: float
-var y: float
+var up: float = 0
+var down:float = 0
+var left: float = 0
+var right: float = 0
 # Multiplayer state
 var is_in_carving_state: bool = false: 
 	set(value):
@@ -31,7 +33,7 @@ var is_in_carving_state: bool = false:
 # Funkcja lokalna
 func _process(_delta: float) -> void:
 	if multiplayer.get_unique_id() != owner_id: return
-	movement_input.rpc_id(1, Vector2(x, y))
+	movement_input.rpc_id(1, Vector2(float(right-left), float(up-down)))
 	update_targeting.rpc_id(1, target_vector.normalized())
 
 func _input(event: InputEvent) -> void:
@@ -61,22 +63,22 @@ func _input(event: InputEvent) -> void:
 		var screen_size: Vector2 = get_viewport().get_visible_rect().size/2
 		target_vector = (event.position-screen_size).normalized()
 	if event is InputEventKey:
-		if event.is_action_pressed("upward"): y += 1
-		elif event.is_action_released("upward"): y -= 1
-		if event.is_action_pressed("downward"): y -= 1
-		elif event.is_action_released("downward"): y += 1
+		if event.is_action_pressed("upward"): up = 1
+		elif event.is_action_released("upward"): up = 0
+		if event.is_action_pressed("downward"): down = 1
+		elif event.is_action_released("downward"): down = 0
 		
-		if event.is_action_pressed("right"): x += 1
-		elif event.is_action_released("right"): x -= 1
-		if event.is_action_pressed("left"): x -= 1
-		elif event.is_action_released("left"): x += 1
+		if event.is_action_pressed("right"): right = 1
+		elif event.is_action_released("right"): right = 0
+		if event.is_action_pressed("left"): left = 1
+		elif event.is_action_released("left"): left = 0
 	if event is InputEventJoypadMotion: # Hard coded, becouse why not
 		if event.axis == 1:
-			if abs(event.axis_value) < dead_zone: y = 0.0
-			else: y = snappedf(-event.axis_value, 0.01)
+			if abs(event.axis_value) < dead_zone: up = 0.0
+			else: up = snappedf(-event.axis_value, 0.01)
 		if event.axis == 0:
-			if abs(event.axis_value) < dead_zone: x = 0.0
-			else: x = snappedf(event.axis_value, 0.01)
+			if abs(event.axis_value) < dead_zone: right = 0.0
+			else: right = snappedf(event.axis_value, 0.01)
 		if event.axis == 3: # Up down
 			if abs(event.axis_value) < dead_zone: target_vector.y = 0.0
 			else: target_vector.y = snappedf(event.axis_value, 0.01)

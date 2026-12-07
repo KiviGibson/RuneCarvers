@@ -15,8 +15,7 @@ func set_gem_options(gems: Array[Gem]) -> void:
 		var tmp: GemOption = option_scene.instantiate()
 		tmp.gem = gem
 		option_container.add_child(tmp, true)
-		tmp.selected.connect(func(g: Gem): gem_select(g))
-
+		tmp.selected.connect(gem_select)
 
 func gem_select(gem: Gem) -> void:
 	if not multiplayer.is_server(): return

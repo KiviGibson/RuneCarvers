@@ -9,4 +9,3 @@ func close() -> bool:
 	closed.emit()
 	self.visible = false
 	return true
-	

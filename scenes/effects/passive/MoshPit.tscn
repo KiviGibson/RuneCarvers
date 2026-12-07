@@ -11,6 +11,7 @@ radius = 5.0
 
 [sub_resource type="Resource" id="Resource_3j1us"]
 script = ExtResource("4_vwr1v")
+damage_type = 3
 value = 3
 metadata/_custom_type_script = "uid://uaugd35wcih8"
 
@@ -23,11 +24,8 @@ shader = ExtResource("5_vwr1v")
 shader_parameter/albedo = Color(2.5870278e-07, 0.14821118, 0.0006366856, 1)
 shader_parameter/proximity_fade_distance = 0.0999999977648
 shader_parameter/albedo_texture_size = Vector2i(1, 1)
-shader_parameter/point_size = 0.0
 shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(0, 0, 0)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="SphereMesh" id="SphereMesh_6yq8t"]
 material = SubResource("ShaderMaterial_r3cm2")
@@ -36,6 +34,7 @@ height = 10.0
 
 [node name="MoshPit" type="Node3D" unique_id=244840292]
 script = ExtResource("1_rhorl")
+duration = 10000.0
 temporary = false
 metadata/_custom_type_script = "uid://r0tp4n5w2xkh"
 
@@ -72,6 +71,7 @@ one_shot = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="HitBox" unique_id=1852791027]
 mesh = SubResource("SphereMesh_6yq8t")
 
+[connection signal="setup" from="." to="HitBox" method="_damage_ownership_exchange"]
 [connection signal="activation" from="GetDamaged" to="HitBox/TickTimer" method="start"]
 [connection signal="timeout" from="HitBox/TickTimer" to="HitBox" method="tick"]
 [connection signal="timeout" from="HitBox/DecayTimer" to="GetDamaged" method="reset_effect"]

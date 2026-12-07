@@ -17,29 +17,21 @@ func spawn_player(id: int) -> Player:
 	tmp.owner_id = id
 	tmp.name = "Player" + str(id)
 	tmp.input_system.owner_id = id
-	tmp.carving_ui.name += str(id)
-	tmp.carving_ui.owner = null
-	tmp.view.owner = null
-	tmp.inventory.inventory_ui.owner = null
-	tmp.carving_ui.reparent(game_overlay)
-	tmp.view.reparent(POV[current_pov])
-	tmp.inventory.inventory_ui.reparent(EscapeManager.canvas)
+	
+	# Connecting UI to players
+	tmp.carving_system.ui = Hud.get_carving_ui(id)
+	tmp.inventory.gem_slots = Hud.get_gem_options(id)
+	tmp.camera = Hud.pov_cameras[0] if id == 1 else Hud.pov_cameras[1]
+	tmp.hp_bar = Hud.hp_bars[0] if id == 1 else Hud.hp_bars[1]
+	tmp.counter_indicator = Hud.counter_labels[0] if id == 1 else Hud.counter_labels[1]
+	tmp.stamina_bar = Hud.stamina_bars[0] if id == 1 else Hud.stamina_bars[1]
+	tmp.inventory.gem_ui = Hud.gem_views[0] if id == 1 else Hud.gem_views[1]
+	tmp.inventory.search_menu = Hud.search_menus[0] if id == 1 else Hud.search_menus[1]
+	tmp.inventory.trader = Hud.trader_screens[0] if id == 1 else Hud.trader_screens[1]
+
 	current_pov += 1
 	_players[id] = tmp
 	return tmp
 
 func get_player(id: int) -> Player: return _players[id]
 func get_player_ids() -> Array[int]: return _players.keys()
-
-@rpc("any_peer", "call_local", "reliable")
-func hide_unused_viewport() -> void:
-	if multiplayer.is_server(): POV[1].visible = !POV[1].visible
-	else: POV[0].visible = !POV[0].visible
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pov_change"):
-		hide_unused_viewport.rpc()
-
-func show_gui() -> void:
-	game_GUI.visible = true
