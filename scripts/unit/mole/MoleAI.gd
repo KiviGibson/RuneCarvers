@@ -22,7 +22,7 @@ func _ready() -> void:
 	if multiplayer.is_server(): 
 		timer_borrow.timeout.connect(func(): un_borrow.rpc())
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not multiplayer.is_server(): return
 	if can_rotate: 
 		if current_target == null: return

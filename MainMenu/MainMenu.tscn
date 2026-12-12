@@ -1,0 +1,274 @@
+[gd_scene format=3 uid="uid://0nwglu3dwvoa"]
+
+[ext_resource type="Script" uid="uid://dstyd6wcyjwum" path="res://MainMenu/MenuController.gd" id="1_cruaa"]
+[ext_resource type="Theme" uid="uid://b42cnnvn4a0vi" path="res://MainMenu/menu_style.tres" id="2_3p42x"]
+[ext_resource type="Texture2D" uid="uid://lkmpq0v8si" path="res://assets/main_menu/background.png" id="3_3p42x"]
+[ext_resource type="Texture2D" uid="uid://bpgv6ug13gkgy" path="res://assets/main_menu/Majonez_Kielecki_170_ml.png" id="3_lbqne"]
+[ext_resource type="Texture2D" uid="uid://cppv0i4vplda2" path="res://assets/kenney_cursor-pack/Vector/Basic/resize_d_horizontal.svg" id="4_3p42x"]
+[ext_resource type="Texture2D" uid="uid://df1wo28sqepak" path="res://assets/main_menu/Majonez_Winiary_400_ml.png" id="4_430ii"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sfsuv"]
+font_size = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p42x"]
+bg_color = Color(0.30980393, 0.18039216, 0.07450981, 0)
+
+[node name="MainMenu" type="Control" unique_id=731406322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cruaa")
+
+[node name="TitlePanel" type="Control" parent="." unique_id=367111713]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="TitlePanel" unique_id=1859474646]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.25882354, 0.41960785, 0.47058824, 1)
+
+[node name="Logo" type="TextureRect" parent="TitlePanel" unique_id=1222549083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextLabel" type="Label" parent="TitlePanel" unique_id=472915452]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.021000002
+anchor_bottom = 0.011000001
+offset_left = 384.0
+offset_top = 896.0
+offset_right = 1495.68
+offset_bottom = 940.12
+text = "Press any button to continue ..."
+label_settings = SubResource("LabelSettings_sfsuv")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="MenuPanel" type="Control" parent="." unique_id=801864076]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_3p42x")
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel" unique_id=758702450]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_transform_enabled = true
+texture = ExtResource("3_3p42x")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuPanel" unique_id=1332723718]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 320.0
+offset_right = 1174.0
+offset_bottom = 780.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPanel/MarginContainer" unique_id=1610099513]
+custom_minimum_size = Vector2(250, 400)
+propagate_maximum_size = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=820965739]
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="InputIP" type="LineEdit" parent="MenuPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1887221040]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 2
+theme_override_constants/minimum_character_width = 15
+theme_override_font_sizes/font_size = 30
+text = "127.0.0.1"
+placeholder_text = "IP Address"
+alignment = 1
+max_length = 15
+context_menu_enabled = false
+emoji_menu_enabled = false
+caret_blink = true
+
+[node name="InputPort" type="LineEdit" parent="MenuPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1324710873]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_constants/minimum_character_width = 4
+theme_override_font_sizes/font_size = 30
+text = "7777"
+placeholder_text = "Port"
+alignment = 1
+max_length = 4
+context_menu_enabled = false
+emoji_menu_enabled = false
+caret_blink = true
+
+[node name="HostButton" type="Button" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=574738556]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=1778430410]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Join"
+
+[node name="LoadButton" type="Button" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=398620105]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Load"
+
+[node name="SettingsButton" type="Button" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=1535901852]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Settings
+"
+
+[node name="ExitButton" type="Button" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=703657411]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "EXIT"
+
+[node name="ErrorLabel" type="Label" parent="MenuPanel" unique_id=461611174]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 0
+offset_left = 704.0
+offset_top = 1024.0
+offset_right = 960.0
+offset_bottom = 1079.0
+theme_override_colors/font_color = Color(0.69245994, 1.8410012e-06, 7.70092e-07, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_3p42x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PuppetsPanel" type="Control" parent="MenuPanel" unique_id=717429726]
+layout_mode = 1
+anchor_left = 0.18300001
+anchor_top = 0.356
+anchor_right = 0.81700003
+anchor_bottom = 0.88900006
+offset_left = 618.64
+offset_top = -295.48
+offset_right = -598.64
+offset_bottom = -871.12006
+
+[node name="ChangePuppets" type="Button" parent="MenuPanel/PuppetsPanel" unique_id=947782515]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 34.932003
+anchor_bottom = 39.728
+offset_left = -106.0
+offset_top = 0.009460449
+offset_right = 86.0
+offset_bottom = -0.0012817383
+offset_transform_enabled = true
+offset_transform_visual_only = false
+mouse_force_pass_scroll_events = false
+mouse_default_cursor_shape = 10
+icon = ExtResource("4_3p42x")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Client" type="PanelContainer" parent="MenuPanel/PuppetsPanel" unique_id=196584069]
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = -618.0
+offset_top = 295.0
+offset_right = -330.0
+offset_bottom = 679.0
+
+[node name="ClientPuppet" type="TextureRect" parent="MenuPanel/PuppetsPanel/Client" unique_id=450814835]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_430ii")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="MenuPanel/PuppetsPanel/Client/ClientPuppet" unique_id=1728833654]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.81200004
+anchor_right = 1.0
+anchor_bottom = 0.9620001
+offset_top = 0.19198608
+offset_bottom = 0.19198608
+theme_override_font_sizes/font_size = 30
+text = "Client"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Client2" type="PanelContainer" parent="MenuPanel/PuppetsPanel" unique_id=1505018079]
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 310.0
+offset_top = 295.0
+offset_right = 598.0
+offset_bottom = 679.0
+
+[node name="HostPuppet" type="TextureRect" parent="MenuPanel/PuppetsPanel/Client2" unique_id=272385999]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3_lbqne")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="MenuPanel/PuppetsPanel/Client2/HostPuppet" unique_id=858092451]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.81200004
+anchor_right = 1.0
+anchor_bottom = 0.9620001
+offset_top = 0.19198608
+offset_bottom = 0.19198608
+theme_override_font_sizes/font_size = 30
+text = "Host"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="text_changed" from="MenuPanel/MarginContainer/VBoxContainer/HBoxContainer/InputIP" to="." method="_on_input_ip_text_changed"]
+[connection signal="text_changed" from="MenuPanel/MarginContainer/VBoxContainer/HBoxContainer/InputPort" to="." method="_on_input_port_text_changed"]
+[connection signal="pressed" from="MenuPanel/MarginContainer/VBoxContainer/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="MenuPanel/MarginContainer/VBoxContainer/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="MenuPanel/MarginContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="MenuPanel/MarginContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MenuPanel/MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="MenuPanel/PuppetsPanel/ChangePuppets" to="." method="_on_change_puppets_pressed"]

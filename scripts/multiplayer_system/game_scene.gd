@@ -1,7 +1,7 @@
 extends Node
 
 func _ready() -> void:
-	Lobby.player_loaded.rpc_id(1)
+	MainMenu.player_loaded.rpc_id(1)
 
 func start_game(client_id: int) -> void:
 	var tmp: Player = Players.spawn(1)
